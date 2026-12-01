@@ -72,6 +72,8 @@ nc_ref_jd = julday(1, 1, 1850)
 ; Aggregate a daily run's NetCDF sub-annual output to monthly (the .dat stays daily).
 ; When set, the sub-annual files are monthly even though the model ran daily.
 nc_aggregate = (time_resolution eq 'daily' and netcdf_daily_aggregated_monthly eq 'y')
+; first calendar month of the hydrological year (bal_month is a month for monthly runs, a day of year for daily runs)
+if time_resolution eq 'daily' then nc_bal_mon = (where([0,31,59,90,120,151,181,212,243,273,304,334,365] ge bal_month-1))[0] + 1 else nc_bal_mon = bal_month
 
 if time_resolution eq 'monthly' or nc_aggregate then begin
     nc_n_sub  = nc_years * 12
@@ -83,7 +85,7 @@ if time_resolution eq 'monthly' or nc_aggregate then begin
         idx = 0L
         for yr = 0L, nc_years-1L do $
             for mo = 1, 12 do begin
-                nc_time_sub[idx] = long(julday(mo, 1, nc_tran[0]+yr) - nc_ref_jd)
+                nc_time_sub[idx] = long(julday((nc_bal_mon-2+mo) mod 12 + 1, 1, nc_tran[0]+yr-1+(nc_bal_mon-2+mo)/12) - nc_ref_jd)
                 idx++
             endfor
     endelse
@@ -93,7 +95,7 @@ endif else begin
     nc_time_sub = lonarr(nc_n_sub)
     for yr = 0L, nc_years-1L do $
         for doy = 0, 364 do $
-            nc_time_sub[yr*365+doy] = long(julday(1,1,nc_tran[0]+yr) - nc_ref_jd + doy)
+            nc_time_sub[yr*365+doy] = long(julday(nc_bal_mon,1,nc_tran[0]+yr-1) - nc_ref_jd + doy)
 endelse
 
 nc_time_ann = lonarr(nc_years)

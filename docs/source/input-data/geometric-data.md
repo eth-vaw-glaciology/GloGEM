@@ -132,7 +132,7 @@ geometricdata/rgiv<version>/bands/debris/<region>/debris_<RGI_ID>.dat
 geometricdata/rgiv<version>/bands/debris/<region>/factor_<RGI_ID>.dat
 ```
 
-If no debris file exists for a glacier, all debris properties default to zero (no debris) and the melt reduction factor defaults to 1 (no reduction).
+If no debris file exists for a glacier, all debris properties default to zero (no debris) and the melt reduction factor defaults to 1 (no reduction). The same holds when the `factor_<RGI_ID>.dat` file is missing: the glacier then runs without debris, and GloGEM names it in the log.
 
 ### `debris_<RGI_ID>.dat` — per-band debris properties
 

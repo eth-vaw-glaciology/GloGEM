@@ -81,6 +81,7 @@ endif else if nc_aggregate then begin
     ; calendar month; mean for temperature. Fixed month lengths (sum to 365);
     ; note mon_len is all-ones in a daily run, so a local array is used here.
     nc_mlen = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    nc_mlen = shift(nc_mlen, -(nc_bal_mon-1)) ; daily arrays start at the hydrological year (e.g. 1 Oct), not on 1 Jan
     melt_day = snowmeltday + icemeltday
     acc_m  = dblarr(nc_n_sub) & melt_m = acc_m & refr_m = acc_m
     run_m  = acc_m & prec_m = acc_m & rbas_m = acc_m & temp_m = acc_m & snln_m = acc_m

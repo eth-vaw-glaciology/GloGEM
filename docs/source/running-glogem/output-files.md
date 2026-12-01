@@ -127,14 +127,18 @@ the front:
   - **Melt starts one time step late on fresh snow on bare ground.** This is main's behaviour on bands without ice.
     The same holds for snow lying at the start of each mass-balance year, which does not melt in that year's first
     step. That is one day in daily runs but a whole month in monthly runs.
-  - **Any amount of snow counts as snow cover.**
-- **When they are used.**
-  - When no glacier band is free of snow, the snowline is the highest snow-free ground band.
-  - If all ground bands are snow-covered too, it is the lowest ground band: the snowline is at or below that level.
-- **A glacier that has melted away.** By default its snowline is written as −9999. With the option it is the highest
-  snow-free band of its former area. Note that daily `.dat` rows carry the initial glacier area.
+  - **A band counts as snow-covered above 1 mm w.e. of snow** (`sx_snow_min` in `snowline_extension.pro`), so a trace
+    of fresh snow does not count.
+- **The snowline is the lowest snow-covered band.** All bands count: the glacier's ice bands, its own bands without
+  ice below the lowest ice band, and the ground bands.
+  - This also applies on the glacier: with the option, the snowline there is the lowest snow-covered band, not the
+    highest snow-free one. When snow lies only above the bare bands, the two are one band apart.
+  - If no band is snow-covered, it is the glacier's highest ice band: the snowline lies above the glacier.
+- **A glacier that has melted away.** By default its snowline is written as −9999. With the option it is the lowest
+  snow-covered band of its former area or of the ground below it. Note that daily `.dat` rows carry the initial
+  glacier area.
 - **What it does not change.** Every other output is unchanged: mass balance, refreezing, debris melt, geometry and the
-  belev files. The snowline is also unchanged whenever a glacier band is snow-free.
+  belev files.
 - **Requirements.**
   - It needs `meltmodel = '1'`.
   - It does not work with `eval_mbelevsensitivity`.

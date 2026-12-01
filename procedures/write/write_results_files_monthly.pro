@@ -27,8 +27,8 @@ compile_opt idl2
 			1: var = volumes
 			2: var = mb
 			3: var = wb
-			4: var = smelt
-			5: var = imelt
+			4: var = imelt
+			5: var = smelt  
 			6: var = accum
 			7: var = rain
 			8: var = ela

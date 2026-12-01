@@ -10,7 +10,8 @@
 ; file exists, all debris arrays are initialised to zero or unity
 ; defaults. Also reads the Ostrem-curve factor file to provide the
 ; debris-thickness-dependent melt-reduction factors (debris_type_th,
-; debris_type_red) used in the melt calculation.
+; debris_type_red) used in the melt calculation. If the factor file is
+; missing, the glacier is run without debris.
 ; *************************************************************
 
 compile_opt idl2
@@ -67,17 +68,25 @@ compile_opt idl2
 
     ; Read the debris melt-reduction factor file (Ostrem-curve)
     fn = dir_data + '../debris/' + region + '/factor_' + id[gg[g]] + '.dat'  ; Construct filename
-    anz = file_lines(fn) - 3  ; Determine number of data lines (excluding headers)
-    s = strarr(3)  ; Initialize array for header lines
-    da = dblarr(3, anz)  ; Initialize array to store data
+    if file_test(fn) then begin
+      anz = file_lines(fn) - 3  ; Determine number of data lines (excluding headers)
+      s = strarr(3)  ; Initialize array for header lines
+      da = dblarr(3, anz)  ; Initialize array to store data
 
-    ; Open the file and read its contents
-    openr, 1, fn
-    readf, 1, s  ; Read header lines
-    readf, 1, da  ; Read data lines
-    close, 1  ; Close the file
+      ; Open the file and read its contents
+      openr, 1, fn
+      readf, 1, s  ; Read header lines
+      readf, 1, da  ; Read data lines
+      close, 1  ; Close the file
 
-    ; Extract debris melt-reduction properties from the data
-    debris_type_th = da[1, *]  ; Thickness values for melt-reduction
-    debris_type_red = da[2, *]  ; Reduction factors corresponding to thickness
+      ; Extract debris melt-reduction properties from the data
+      debris_type_th = da[1, *]  ; Thickness values for melt-reduction
+      debris_type_red = da[2, *]  ; Reduction factors corresponding to thickness
+    endif else begin
+      ; No Ostrem curve for this glacier -> run it without debris (as when debris_<ID>.dat is missing)
+      debris_thick = dblarr(nb) & debris_thick0 = debris_thick & debris_frac = dblarr(nb)
+      debris_mf = dblarr(nb) + 1 & debris_ponddens = dblarr(nb)
+      debris_type_th = [0d] & debris_type_red = [1d]  ; never used: no band has debris
+      print, 'No debris factor file for ' + id[gg[g]] + ': glacier run without debris'
+    endelse
   endif

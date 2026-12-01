@@ -48,14 +48,14 @@ case meltmodel of
       if time_resolution eq 'daily' then snowmel[ii] = mel[ii]
     endif
 
-    ii = where(sur eq 2 and tg gt t_melt, ci) ; Firn
+    ii = where(sur eq 2 and tg gt t_melt and gl ne noval, ci) ; Firn (only where there is ice)
     if ci gt 0 then begin
       mel[ii] = (0.5 * DDFice + 0.5 * DDFsnow) * tg[ii] * mon_len[m - 1] / 1000.
       imelt[ye] = imelt[ye] + total(mel[ii] * area[ii]) / ar_gl
       if time_resolution eq 'daily' then icemel[ii] = mel[ii]
     endif
 
-    ii = where(sur eq 0 and tg gt t_melt, ci) ; Ice
+    ii = where(sur eq 0 and tg gt t_melt and gl ne noval, ci) ; Ice (only where there is ice)
     if ci gt 0 then begin
       mel[ii] = DDFice * tg[ii] * mon_len[m - 1] / 1000.
       imelt[ye] = imelt[ye] + total(mel[ii] * area[ii]) / ar_gl
@@ -78,7 +78,7 @@ case meltmodel of
       if time_resolution eq 'daily' then snowmel[ii] = mel[ii]
     endif
 
-    ii = where(sur eq 2, ci) ; Firn
+    ii = where(sur eq 2 and gl ne noval, ci) ; Firn (only where there is ice)
     if ci gt 0 then begin
       mel[ii] = ((1. - alb_firn) * sw_rad[ii, m - 1] + C0 + C1 * tg[ii]) * 3600 * 24. * mon_len[m - 1] / 1000. / lhf
       jj = where(mel lt 0, cj)
@@ -87,7 +87,7 @@ case meltmodel of
       if time_resolution eq 'daily' then icemel[ii] = mel[ii]
     endif
 
-    ii = where(sur eq 0, ci) ; Ice
+    ii = where(sur eq 0 and gl ne noval, ci) ; Ice (only where there is ice)
     if ci gt 0 then begin
       mel[ii] = ((1. - alb_ice) * sw_rad[ii, m - 1] + C0 + C1 * tg[ii]) * 3600 * 24. * mon_len[m - 1] / 1000. / lhf
       jj = where(mel lt 0, cj)
@@ -99,6 +99,7 @@ case meltmodel of
     if debris_supraglacial eq 'y' then begin
       ii = where(sur eq 0 and tg gt t_melt and debris_thick gt 0 and debris_frac gt 0, ci) ; debris-covered ice
       if ci gt 0 then begin
+        if ar_gl ne 0 then imelt[ye] = imelt[ye] - total(mel[ii] * area[ii]) / ar_gl ; remove the unreduced melt added above (fixed Nov 2026: no double counting)
         for i = 0l, ci - 1 do begin
           a = min(abs(debris_thick[ii[i]] - debris_type_th), ind) ; looking for closest value (may be improved by interpolating)
           if write_mb_elevationbands eq 'y' then debris_red_factor[ii[i]] = debris_type_red[ind]

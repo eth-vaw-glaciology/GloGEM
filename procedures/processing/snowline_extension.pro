@@ -11,6 +11,10 @@
 
 compile_opt idl2
 
+; snow cover threshold for the snowline (functions/snowline_below_front.pro): a band counts as
+; snow-covered when its snow pack exceeds sx_snow_min [m w.e.], so a trace of fresh snow does not count
+sx_snow_min = 0.001
+
 if sx_n gt 0 then begin
 
   ; new mass-balance year (finalize_annual_massbalance.pro: snostor=sno, sur=noval on bands without ice)

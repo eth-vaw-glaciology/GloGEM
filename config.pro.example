@@ -103,7 +103,7 @@
 ;count_mbelevsens_v0 = 5         ; number of elevation steps for MB sensitivity evaluation
 ;write_hypsometry_files = 'n'    ; 'y' to write annual hypsometry for all glaciers
 ;snowline_ext_depth = 0.         ; [m] e.g. 1500.: the snowline can drop onto the ground below the glacier
-;                                ;   front, down to this depth below it (0 = off; needs meltmodel '1')
+;                                ; front, down to this depth below it (0 = off; needs meltmodel '1')
 ;snowline_ext_valley = ''        ; folder with valley_floor_rgi<v>_<region>.dat (scripts/valley_floor.py):
 ;                                ;   the ground stops at each glacier's own valley floor ('' = off)
 ;band_extension = 'n'            ; 'y': the elevation-band files continue below each glacier with the balance
@@ -138,6 +138,17 @@
 ;       1: ACCESS-ESM1-5  2: BCC-CSM2-MR   3: CESM2-WACCM   4: IPSL-CM6A-LR
 ;       5: MRI-ESM2-0     6: MPI-ESM1-2-HR 7: MIROC6         8: NorESM2-MM
 ;     GCM_rcp (4):  1:ssp126  2:ssp370  3:ssp585  4:ssp534-over
+;
+;   AMOC:
+;     GCM_model (2):  1: CESM  2: GFDL_ESM2M
+;     GCM_rcp (15):
+;       1: RCP26_045sv          2: RCP45_045sv        3: RCP85_045sv
+;       4: RCP45_018sv          5: RCP85_018sv
+;       6: ENS1_2degC_hos_Eref  7: ENS1_2degC_ref
+;       8: ENS2_2degC_hos_Eref  9: ENS2_2degC_ref
+;      10: ENS3_2degC_hos_Eref 11: ENS3_2degC_ref
+;      12: ENS4_2degC_hos_Eref 13: ENS4_2degC_ref
+;      14: ENS5_2degC_hos_Eref 15: ENS5_2degC_ref
 ;
 ; Regions  (region_id_loop):
 ;   region (31):

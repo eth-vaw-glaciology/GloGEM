@@ -29,6 +29,10 @@ compile_opt idl2
     ; If there are valid debris-covered ice areas (i.e., ci > 0)
     if ci gt 0 then begin
 
+      ; remove the unreduced ice melt of these bands (already added to imelt in meltmodel.pro); the debris-corrected
+      ; melt is added below (fixed Nov 2026: before, the annual ice melt output counted debris-covered bands twice)
+      if ar_gl ne 0 then imelt[ye] = imelt[ye] - total(mel[ii] * area[ii]) / ar_gl
+
       ; Loop through each debris-covered ice pixel
       for i = 0L, ci - 1 do begin
 

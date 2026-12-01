@@ -193,8 +193,8 @@ clim_subregion = ''
 full_output = 'n'
 
 ; snowline below the glacier front: ground bands down to snowline_ext_depth [m] below each glacier's inventory
-; front (not below sea level) carry a snow pack, with the front's precipitation, and the snowline uses them when
-; no glacier band is snow-free (procedures/processing/snowline_extension.pro). All other output is unchanged.
+; front (not below sea level) carry a snow pack, with the front's precipitation, and the snowline is the lowest
+; snow-covered band on and below the glacier (functions/snowline_below_front.pro). All other output is unchanged.
 ; 0 = off, e.g. 1500.
 snowline_ext_depth = 0.
 ; folder with the valley floor below each glacier (valley_floor_rgi<RGIversion>_<region>.dat, written by
@@ -353,9 +353,9 @@ case MIP of
     AMOC = 'n'
  end
   'AMOC': begin
-    ; AMOC GCMs                                                                                                                                                                                                                                                                      
+    ; AMOC GCMs                                                                                                                                                                                                                                                             
     GCM_model = ['CESM', 'GFDL_ESM2M'] 
-    GCM_rcp = ['RCP26_045sv', 'RCP45_045sv', 'RCP85_045sv', 'RCP45_018sv', 'RCP85_018sv', 'ENS1_2degC_hos_Eref', 'ENS1_2degC_ref']                                                                                                                                                                    
+    GCM_rcp = ['RCP26_045sv', 'RCP45_045sv', 'RCP85_045sv', 'RCP45_018sv', 'RCP85_018sv', 'ENS1_2degC_hos_Eref', 'ENS1_2degC_ref', 'ENS2_2degC_hos_Eref', 'ENS2_2degC_ref', 'ENS3_2degC_hos_Eref', 'ENS3_2degC_ref', 'ENS4_2degC_hos_Eref', 'ENS4_2degC_ref', 'ENS5_2degC_hos_Eref', 'ENS5_2degC_ref']                                                                                                                                                                    
     GCM_experiment = 'r1i1p1f1'
     rcp_batch = intarr(8) + 3 ;                                                                                                                                                                                                                                                          
     GCM_data = 'amoc'
