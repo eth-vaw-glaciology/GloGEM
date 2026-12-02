@@ -118,11 +118,11 @@ last_year = fix(max(gcm_year))
 if last_year lt extend_to_year then begin
 
    ; ---------------------------------------------------------
-   ; Last 50 years used as sampling pool
+   ; Last 30 years used as sampling pool
    ; ---------------------------------------------------------
 
-   first_pool_year = last_year - 49
-   pool_years = lindgen(50) + first_pool_year
+   first_pool_year = last_year - 29
+   pool_years = lindgen(30) + first_pool_year
 
    ; ---------------------------------------------------------
    ; Number of additional years required
@@ -137,7 +137,7 @@ if last_year lt extend_to_year then begin
    seed = 12345L
 
    random_years = $
-      pool_years[fix(randomu(seed, n_add_years) * 50)]
+      pool_years[fix(randomu(seed, n_add_years) * 30)]
 
    ; ---------------------------------------------------------
    ; Create arrays for extended period
